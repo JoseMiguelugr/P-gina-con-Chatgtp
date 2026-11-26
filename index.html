@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio artístico de Manolo Fregona. Imágenes digitales e imposibles como umbrales hacia lo sublime.">
+  <title>Manolo Fregona — Lo imposible tiene alma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --negro: #111110;
+      --marfil: #E8E3D9;
+      --verde: #777B70;
+      --oxido: #9B684F;
+      --muted: #aaa69d;
+      --line: rgba(232,227,217,.18);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --nav-h: 76px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 18px); }
+    body { margin: 0; background: var(--negro); color: var(--marfil); font-family: var(--sans); }
+    body.modal-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .site-nav {
+      position: fixed; inset: 0 0 auto; height: var(--nav-h); z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; background: rgba(17,17,16,.94); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-size: 13px; font-weight: 600; letter-spacing: .14em; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: clamp(14px,2.5vw,34px); }
+    .nav-links a { color: var(--muted); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; transition: color .2s; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--marfil); }
+    main { padding-top: var(--nav-h); }
+    section { padding-left: 7vw; padding-right: 7vw; }
+    .hero { min-height: min(790px, calc(100svh - var(--nav-h))); display: flex; flex-direction: column; justify-content: center; padding-top: 85px; padding-bottom: 90px; }
+    .eyebrow { color: var(--oxido); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; }
+    h1 { font: 400 clamp(66px, 12vw, 154px)/.79 var(--serif); letter-spacing: -.045em; margin: 26px 0 30px; }
+    h1 em { display: block; color: var(--marfil); font-weight: 400; }
+    .hero-copy { max-width: 430px; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .hero-bottom { margin-top: 65px; display: flex; align-items: center; gap: 18px; color: var(--verde); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .hero-bottom:before { content: ""; width: 42px; height: 1px; background: var(--oxido); }
+    .section { padding-top: 100px; padding-bottom: 110px; border-top: 1px solid var(--line); }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 42px; }
+    h2 { font: 400 clamp(42px,6vw,72px)/.95 var(--serif); margin: 0; }
+    .section-index { color: var(--verde); font-size: 10px; letter-spacing: .16em; }
+    .gallery { display: grid; grid-template-columns: repeat(12,1fr); gap: 46px 24px; align-items: start; }
+    .artwork { border: 0; padding: 0; color: inherit; background: transparent; text-align: left; cursor: zoom-in; min-width: 0; }
+    .artwork:nth-child(1) { grid-column: span 7; }
+    .artwork:nth-child(2) { grid-column: span 5; margin-top: 110px; }
+    .artwork:nth-child(3) { grid-column: 2 / span 5; }
+    .artwork:nth-child(4) { grid-column: 8 / span 5; margin-top: 90px; }
+    .artwork img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #292824; filter: saturate(.86); transition: filter .35s, transform .5s; }
+    .artwork:hover img { filter: saturate(1); transform: translateY(-4px); }
+    .artwork:nth-child(2) img, .artwork:nth-child(3) img { aspect-ratio: 4/5; }
+    .art-caption { display: flex; justify-content: space-between; gap: 15px; padding-top: 13px; color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .art-caption span:last-child { color: var(--verde); text-align: right; }
+    .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 7vw; }
+    .about-label { color: var(--oxido); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+    .statement { font: 400 clamp(24px,3.2vw,40px)/1.34 var(--serif); margin: 0 0 42px; max-width: 850px; }
+    .bio { color: var(--muted); font-size: 13px; line-height: 1.95; max-width: 690px; }
+    .cv-wrap { max-width: 900px; margin-left: auto; }
+    .cv-group { display: grid; grid-template-columns: 220px 1fr; gap: 30px; padding: 25px 0; border-top: 1px solid var(--line); }
+    .cv-group h3 { margin: 0; font: 400 28px var(--serif); }
+    .cv-group p, .cv-group li { color: var(--muted); font-size: 12px; line-height: 1.9; }
+    .cv-group ul { padding-left: 17px; margin: 0; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8vw; align-items: end; }
+    .contact-copy { color: var(--muted); max-width: 390px; font-size: 13px; line-height: 1.9; }
+    .contact-link { display: inline-block; margin-top: 22px; color: var(--marfil); border-bottom: 1px solid var(--oxido); padding-bottom: 8px; font: 400 clamp(22px,3vw,34px) var(--serif); }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding: 25px 7vw; border-top: 1px solid var(--line); color: var(--verde); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .modal { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; padding: 24px; background: rgba(8,8,8,.92); }
+    .modal.open { display: grid; }
+    .modal-panel { position: relative; display: grid; grid-template-columns: minmax(0,1.35fr) minmax(220px,.65fr); gap: 34px; width: min(1100px,100%); max-height: 90svh; overflow: auto; background: #191917; padding: 26px; border: 1px solid var(--line); }
+    .modal-image { width: 100%; max-height: 75svh; object-fit: contain; background: #10100f; }
+    .modal-info { align-self: center; padding: 25px 10px; }
+    .modal-info h3 { font: 400 44px/.95 var(--serif); margin: 12px 0 30px; }
+    .modal-info dl { margin: 0; }
+    .modal-info dt { color: var(--verde); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; margin-top: 20px; }
+    .modal-info dd { margin: 5px 0 0; color: var(--marfil); font: 400 20px var(--serif); }
+    .close-modal { position: absolute; top: 12px; right: 12px; z-index: 2; border: 1px solid var(--line); background: var(--negro); color: var(--marfil); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 20px; }
+    :focus-visible { outline: 2px solid var(--oxido); outline-offset: 4px; }
+    @media (max-width: 760px) {
+      :root { --nav-h: 68px; }
+      .site-nav { padding: 0 5vw; }
+      .brand { font-size: 11px; }
+      .nav-links { gap: 11px; }
+      .nav-links a { font-size: 8px; letter-spacing: .08em; }
+      section { padding-left: 6vw; padding-right: 6vw; }
+      .hero { min-height: 680px; }
+      .section { padding-top: 75px; padding-bottom: 80px; }
+      .section-heading { margin-bottom: 28px; }
+      .gallery { display: grid; grid-template-columns: 1fr; gap: 34px; }
+      .artwork:nth-child(n) { grid-column: 1; margin: 0; }
+      .artwork:nth-child(n) img { aspect-ratio: 4/3; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+      .cv-wrap { margin: 0; }
+      .cv-group { grid-template-columns: 1fr; gap: 8px; }
+      .modal-panel { grid-template-columns: 1fr; gap: 10px; padding: 16px; }
+      .modal-image { max-height: 55svh; }
+      .modal-info { padding: 8px 4px 18px; }
+      .modal-info h3 { font-size: 36px; margin-bottom: 18px; }
+      .modal-info dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .modal-info dt { margin-top: 8px; }
+      footer { padding: 22px 6vw; flex-direction: column; }
+    }
+    @media (max-width: 390px) { .nav-links { gap: 7px; } .nav-links a { font-size: 7px; } }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <a class="brand" href="#inicio">MANOLO FREGONA</a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a><a href="#obra">Obra</a><a href="#sobre">Sobre el artista</a><a href="#cv">CV</a><a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="eyebrow">Un nuevo orden sensible</div>
+      <h1>Lo imposible<br><em>tiene alma.</em></h1>
+      <p class="hero-copy">Imágenes para aquello que no sabemos comprender. Una práctica artística entre lo digital, lo sublime y lo imposible.</p>
+      <div class="hero-bottom">Arte digital · Inteligencia artificial</div>
+    </section>
+
+    <section class="section" id="obra">
+      <div class="section-heading"><h2>Obra</h2><span class="section-index">01 — 04 / PORTFOLIO</span></div>
+      <div class="gallery">
+        <button class="artwork" data-index="0" aria-label="Ampliar obra 1">
+          <img src="obra1.jpg" alt="Obra 1 — imagen pendiente de incorporar">
+          <span class="art-caption"><span>Obra 01</span><span>Ver ficha ↗</span></span>
+        </button>
+        <button class="artwork" data-index="1" aria-label="Ampliar obra 2">
+          <img src="obra2.jpg" alt="Obra 2 — imagen pendiente de incorporar">
+          <span class="art-caption"><span>Obra 02</span><span>Ver ficha ↗</span></span>
+        </button>
+        <button class="artwork" data-index="2" aria-label="Ampliar obra 3">
+          <img src="obra3.jpg" alt="Obra 3 — imagen pendiente de incorporar">
+          <span class="art-caption"><span>Obra 03</span><span>Ver ficha ↗</span></span>
+        </button>
+        <button class="artwork" data-index="3" aria-label="Ampliar obra 4">
+          <img src="obra4.jpg" alt="Obra 4 — imagen pendiente de incorporar">
+          <span class="art-caption"><span>Obra 04</span><span>Ver ficha ↗</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section" id="sobre">
+      <div class="about-grid">
+        <div class="about-label">Sobre el artista<br>Manolo Fregona</div>
+        <div>
+          <p class="statement">Mi trabajo nace de una tensión: la distancia entre lo que una obra contiene y lo que el espectador es capaz de comprender. Me interesa aquello que permanece oculto, el alma que sobrevive a la interpretación y que no siempre encuentra un lector dispuesto o capacitado para percibirla. En este territorio, la inteligencia artificial y otras herramientas creativas se convierten en instrumentos para acceder a un nuevo orden sensible, capaz de producir emociones que escapan a las formas tradicionales de creación. Construyo imágenes digitales e imposibles como umbrales hacia lo sublime. No busco explicar lo inexplicable, sino darle una forma, aunque sea provisional, y permitir que lo imposible adquiera presencia.</p>
+          <p class="bio">Manolo Fregona es un artista visual formado en TAI, Madrid, desde los años noventa. Su práctica se caracteriza por la experimentación y la búsqueda de nuevas formas de expresión, desde sus investigaciones con piscofúngicos durante los años 2000 hasta su actual trabajo con inteligencia artificial. Concibe las herramientas generativas como medios para acceder a nuevas dimensiones sensibles y producir imágenes imposibles. Su proyecto <em>Esta exposición no existe</em> ha tenido presencia digital vinculada a Granada, Madrid y Ucrania.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cv">
+      <div class="section-heading"><h2>CV</h2><span class="section-index">TRAYECTORIA</span></div>
+      <div class="cv-wrap">
+        <div class="cv-group"><h3>Formación</h3><ul><li>Desde los años 90 — Estudios de Arte en TAI (Madrid). [Fechas exactas y titulación no especificadas].</li></ul></div>
+        <div class="cv-group"><h3>Exposiciones individuales</h3><ul><li>[Año no especificado] — <em>Esta exposición no existe</em>. Exposición digital con presencia en Instagram y Facebook. Localizaciones señaladas: Granada, Madrid y Ucrania. [Espacios expositivos y fechas no especificados]. [Clasificación como exposición individual pendiente de confirmar].</li></ul></div>
+        <div class="cv-group"><h3>Exposiciones colectivas</h3><p>[No se han facilitado datos].</p></div>
+        <div class="cv-group"><h3>Premios y becas</h3><p>[No se han facilitado datos].</p></div>
+        <div class="cv-group"><h3>Residencias</h3><p>[No se han facilitado datos].</p></div>
+        <div class="cv-group"><h3>Colecciones</h3><p>[No se han facilitado datos].</p></div>
+        <div class="cv-group"><h3>Investigación</h3><ul><li>Años 2000 — Investigación experimental con «piscofúngicos» aplicada a la creación de obras imposibles.</li><li>Actualidad — Práctica artística como generador de imágenes y obras mediante inteligencia artificial, con especial atención a las posibilidades creativas de las herramientas generativas y la experimentación digital.</li></ul></div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="contact-grid">
+        <div><div class="eyebrow">Contacto</div><h2 style="margin-top:18px">Hablemos<br><em>de lo imposible.</em></h2></div>
+        <div class="contact-copy">
+          Para consultas, colaboraciones, exposiciones y proyectos.
+          <br><a class="contact-link" href="mailto:[TU EMAIL]">[TU EMAIL] ↗</a>
+          <p style="font-size:10px;color:var(--verde);margin-top:24px">Instagram · Facebook [Enlaces pendientes]</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>MANOLO FREGONA</span><span>Arte digital · Inteligencia artificial</span><span>© <span id="year"></span></span></footer>
+
+  <div class="modal" id="artModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button class="close-modal" id="closeModal" aria-label="Cerrar ficha">×</button>
+      <img class="modal-image" id="modalImage" src="obra1.jpg" alt="">
+      <div class="modal-info">
+        <div class="eyebrow">Ficha de obra</div>
+        <h3 id="modalTitle">Obra 01</h3>
+        <dl>
+          <div><dt>Título</dt><dd id="modalWorkTitle">[Título no especificado]</dd></div>
+          <div><dt>Año</dt><dd id="modalYear">[Año no especificado]</dd></div>
+          <div><dt>Técnica</dt><dd id="modalTechnique">[Técnica no especificada]</dd></div>
+          <div><dt>Dimensiones</dt><dd id="modalDimensions">[Dimensiones no especificadas]</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Completa estos datos cuando tengas los títulos y fichas definitivos.
+    const works = [
+      { file: "obra1.jpg", title: "Obra 01", year: "[Año no especificado]", technique: "[Técnica no especificada]", dimensions: "[Dimensiones no especificadas]" },
+      { file: "obra2.jpg", title: "Obra 02", year: "[Año no especificado]", technique: "[Técnica no especificada]", dimensions: "[Dimensiones no especificadas]" },
+      { file: "obra3.jpg", title: "Obra 03", year: "[Año no especificado]", technique: "[Técnica no especificada]", dimensions: "[Dimensiones no especificadas]" },
+      { file: "obra4.jpg", title: "Obra 04", year: "[Año no especificado]", technique: "[Técnica no especificada]", dimensions: "[Dimensiones no especificadas]" }
+    ];
+    const modal = document.getElementById("artModal");
+    const modalImage = document.getElementById("modalImage");
+    function openWork(index) {
+      const work = works[index];
+      modalImage.src = work.file;
+      modalImage.alt = work.title;
+      document.getElementById("modalTitle").textContent = work.title;
+      document.getElementById("modalWorkTitle").textContent = work.title;
+      document.getElementById("modalYear").textContent = work.year;
+      document.getElementById("modalTechnique").textContent = work.technique;
+      document.getElementById("modalDimensions").textContent = work.dimensions;
+      modal.classList.add("open");
+      document.body.classList.add("modal-open");
+      document.getElementById("closeModal").focus();
+    }
+    function closeWork() {
+      modal.classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+    document.querySelectorAll(".artwork").forEach(button => {
+      button.addEventListener("click", () => openWork(Number(button.dataset.index)));
+    });
+    document.getElementById("closeModal").addEventListener("click", closeWork);
+    modal.addEventListener("click", event => { if (event.target === modal) closeWork(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeWork(); });
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
